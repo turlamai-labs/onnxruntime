@@ -1,5 +1,7 @@
 #lang info
 
+(define name "onnxruntime")
+
 (define collection 'multi)
 (define version "0.1")
 ;; rackunit-lib is a run-time dependency: the package ships its test suite
