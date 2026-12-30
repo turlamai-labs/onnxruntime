@@ -7,3 +7,4 @@ doc/
 # Editor / OS noise
 .DS_Store
 *~
+/onnxruntime-doc/doc/

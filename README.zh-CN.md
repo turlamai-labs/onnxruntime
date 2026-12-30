@@ -51,7 +51,7 @@ ORT C API 是一张带版本号的函数表。本包请求 API 版本 31（取�
 ;; (ort-tensor '(2 2) (flvector 2.0 3.0 4.0 5.0))
 ```
 
-完整参考见 `onnxruntime/scribblings/onnxruntime.scrbl`（或随包安装的
+完整参考见 `onnxruntime-doc/scribblings/onnxruntime.scrbl`（或随包安装的
 文档）。
 
 ## 开发
@@ -59,7 +59,7 @@ ORT C API 是一张带版本号的函数表。本包请求 API 版本 31（取�
 - 运行测试（macOS）：
   `DYLD_FALLBACK_LIBRARY_PATH=/opt/homebrew/opt/onnxruntime/lib raco test -p onnxruntime`
 - 构建文档：
-  `raco scribble --dest /tmp/onnxruntime-docs onnxruntime/scribblings/onnxruntime.scrbl`
+  `raco scribble --dest /tmp/onnxruntime-docs onnxruntime-doc/scribblings/onnxruntime.scrbl`
 - 头文件升级后重新生成 API 索引：
   `python3 tools/parse-ortapi-header.py /path/to/onnxruntime_c_api.h \
      > onnxruntime/private/api-index.rkt`

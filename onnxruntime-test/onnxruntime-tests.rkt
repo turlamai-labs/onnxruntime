@@ -12,7 +12,7 @@
          racket/string
          onnxruntime)
 
-(define-runtime-path fixture-dir "../../test/data")
+(define-runtime-path fixture-dir "../test/data")
 (define (fixture name) (build-path fixture-dir name))
 
 ;; racket/flonum in Racket 9.3 has no flvector->list; build via in-flvector

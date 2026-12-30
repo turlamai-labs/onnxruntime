@@ -13,11 +13,11 @@
 ;; in the package as a test.  The modules that load the ONNX Runtime native
 ;; library at require time cannot run on machines without it (the farm), so
 ;; they are omitted here; the CI workflow and
-;; `raco test onnxruntime/test/onnxruntime-test.rkt` exercise the full suite
+;; `raco test onnxruntime-test/onnxruntime-test.rkt` exercise the full suite
 ;; through the probe entry point.
 (define test-omit-paths
-  '("onnxruntime/test/onnxruntime-tests.rkt" ; loaded conditionally by the probe
-    "onnxruntime/scribblings"                ; documentation, not tests
+  '("onnxruntime-test/onnxruntime-tests.rkt" ; loaded conditionally by the probe
+    "onnxruntime-doc"                ; documentation, not tests
     "onnxruntime/main.rkt"
     "onnxruntime/private/ffi.rkt"
     "onnxruntime/private/session.rkt"))
