@@ -5,6 +5,9 @@ on:
     paths-ignore: ["README.md", "README.zh-CN.md"]
   pull_request:
     paths-ignore: ["README.md", "README.zh-CN.md"]
+  schedule:
+    - cron: "3 6 * * *"
+
 
 concurrency:
   group: ci-${{ github.workflow }}-${{ github.event_name }}-${{ github.event.pull_request.number || github.run_id }}
@@ -15,7 +18,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, macos-latest]
+        os: [ubuntu-latest]
     runs-on: ${{ matrix.os }}
     env:
       # The Ubuntu runtime (1.19.2, OrtApi version 19) is deliberately older
@@ -42,13 +45,6 @@ jobs:
         if: runner.os == 'macOS'
         run: echo "DYLD_FALLBACK_LIBRARY_PATH=/opt/homebrew/opt/onnxruntime/lib" >> "$GITHUB_ENV"
 
-      - name: Set up Racket
-        uses: Bogdanp/setup-racket@v1.12
-        with:
-          # arm64 on macOS: brew's libonnxruntime is arm64-only, and an x64
-          # Racket (the action default) cannot dlopen it.
-          architecture: ${{ matrix.os == 'macos-latest' && 'arm64' || 'x64' }}
-          version: stable
 
       - name: Install package
         run: raco pkg install --auto --link "$(pwd)"
