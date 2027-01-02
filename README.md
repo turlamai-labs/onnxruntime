@@ -53,7 +53,7 @@ downward, ORT prints one warning line per unavailable version to stderr.
 ;; (ort-tensor '(2 2) (flvector 2.0 3.0 4.0 5.0))
 ```
 
-See `onnxruntime/scribblings/onnxruntime.scrbl` (or the docs installed
+See `onnxruntime-doc/scribblings/onnxruntime.scrbl` (or the docs installed
 with the package) for the full reference.
 
 ## Development
@@ -61,7 +61,7 @@ with the package) for the full reference.
 - Run tests (macOS):
   `DYLD_FALLBACK_LIBRARY_PATH=/opt/homebrew/opt/onnxruntime/lib raco test -p onnxruntime`
 - Build docs:
-  `raco scribble --dest /tmp/onnxruntime-docs onnxruntime/scribblings/onnxruntime.scrbl`
+  `raco scribble --dest /tmp/onnxruntime-docs onnxruntime-doc/scribblings/onnxruntime.scrbl`
 - Regenerate the API index after a header upgrade:
   `python3 tools/parse-ortapi-header.py /path/to/onnxruntime_c_api.h \
      > onnxruntime/private/api-index.rkt`

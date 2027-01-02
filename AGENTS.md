@@ -12,7 +12,7 @@ Multi-collection 包：collection 即 `onnxruntime/` 子目录，scribblings 声
 brew install onnxruntime        # 原生依赖（CI 同款）
 export DYLD_FALLBACK_LIBRARY_PATH=/opt/homebrew/opt/onnxruntime/lib   # macOS 必需
 raco pkg install --auto --link "$(pwd)"
-raco test onnxruntime/test/onnxruntime-test.rkt
+raco test onnxruntime-test/onnxruntime-test.rkt
 ```
 
 ## 验证与发版

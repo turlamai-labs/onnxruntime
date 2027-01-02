@@ -57,4 +57,10 @@ jobs:
         run: raco pkg install --auto --link "$(pwd)"
 
       - name: Run tests
-        run: raco test onnxruntime/test/onnxruntime-test.rkt
+        run: raco test onnxruntime-test/onnxruntime-test.rkt
+
+      - name: Build Scribble reference and check package dependencies
+        run: raco setup --check-pkg-deps -l onnxruntime onnxruntime-doc
+      - name: Render the manual from onnxruntime-doc/
+        shell: bash
+        run: raco scribble --htmls --dest "$(pwd)/onnxruntime-doc-render" onnxruntime-doc/scribblings/onnxruntime.scrbl
