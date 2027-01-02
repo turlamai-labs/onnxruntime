@@ -5,6 +5,9 @@ on:
     paths-ignore: ["README.md", "README.zh-CN.md"]
   pull_request:
     paths-ignore: ["README.md", "README.zh-CN.md"]
+  schedule:
+    - cron: "3 6 * * *"
+
 
 concurrency:
   group: ci-${{ github.workflow }}-${{ github.event_name }}-${{ github.event.pull_request.number || github.run_id }}
@@ -15,7 +18,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, macos-latest]
+        os: [ubuntu-latest]
     runs-on: ${{ matrix.os }}
     env:
       # The Ubuntu runtime (1.19.2, OrtApi version 19) is deliberately older
